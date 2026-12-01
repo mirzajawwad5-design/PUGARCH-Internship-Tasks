@@ -1,0 +1,9 @@
+[
+    {"name": "Mirza", "age": 23, "marks": 99, "department": "CSE"},
+    {"name": "Rahul", "age": 21, "marks": 85, "department": "Computer"},
+    {"name": "Amit", "age": 22, "marks": 75, "department": "IT"},
+    {"name": "Priya", "age": 20, "marks": 90, "department": "Computer"},
+    {"name": "Sneha", "age": 21, "marks": 80, "department": "IT"},
+    {"name": "Rahul", "age": 21, "marks": 85, "department": "Computer"},
+    {"name": "Raj", "age": 23, "marks": 65, "department": "Mechanical"}
+]
