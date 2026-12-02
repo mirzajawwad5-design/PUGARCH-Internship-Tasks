@@ -1,0 +1,17 @@
+facility_id,location,cleanliness_score,odor_score,waste_level,water_availability,footfall,complaints,inspection_date
+F001,Akola,85,20,Low,Yes,250,5,2026-11-01
+F002,Washim,70,40,Medium,Yes,180,8,2026-11-02
+F003,Amravati,90,15,Low,Yes,300,3,2026-11-03
+F004,Akola,45,80,High,No,500,25,2026-11-04
+F005,Washim,65,50,Medium,Yes,200,10,2026-11-05
+F006,Amravati,,30,Low,Yes,150,4,2026-11-06
+F007,Akola,55,,High,No,600,30,2026-11-07
+F008,Washim,120,25,Low,Yes,220,6,2026-11-08
+F009,Amravati,75,45,Medium,Maybe,350,12,2026-11-09
+F010,Akola,80,35,Low,Yes,-10,7,2026-11-10
+F011,Washim,60,70,High,No,9000,40,2026-11-11
+F012,Amravati,88,20,Low,Yes,,2,2026-11-12
+F013,Akola,65,50,Medium,Yes,200,10,2026-11-05
+F014,Washim,95,10,Low,Yes,400,,2026-11-14
+F015,Amravati,72,55,Medium,Yes,280,9,2026-11-15
+F005,Washim,65,50,Medium,Yes,200,10,2026-11-05
