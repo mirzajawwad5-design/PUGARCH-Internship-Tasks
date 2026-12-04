@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Employee Dashboard</h1>
+
+    <div class="form">
+        <h2>Add / Edit Employee</h2>
+
+        <input type="hidden" id="employeeId">
+
+        <input type="text" id="name" placeholder="Employee Name">
+        <input type="email" id="email" placeholder="Email">
+
+        <select id="department">
+            <option value="">Select Department</option>
+            <option value="IT">IT</option>
+            <option value="HR">HR</option>
+            <option value="Finance">Finance</option>
+        </select>
+
+        <input type="number" id="salary" placeholder="Salary">
+
+        <button onclick="saveEmployee()">Save Employee</button>
+    </div>
+
+    <div class="controls">
+        <input type="text" id="search" placeholder="Search Employee">
+
+        <select id="filter">
+            <option value="">All Departments</option>
+            <option value="IT">IT</option>
+            <option value="HR">HR</option>
+            <option value="Finance">Finance</option>
+        </select>
+
+        <select id="sort">
+            <option value="">Sort By</option>
+            <option value="name">Name</option>
+            <option value="salary">Salary</option>
+        </select>
+    </div>
+
+    <h2>Employee List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Salary</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="employeeList"></tbody>
+    </table>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
