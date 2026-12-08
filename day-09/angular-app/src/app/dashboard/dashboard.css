@@ -1,0 +1,140 @@
+.dashboard {
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  min-height: 100vh;
+}
+
+header {
+  margin-bottom: 25px;
+}
+
+header h1 {
+  color: #222;
+}
+
+header p {
+  color: #666;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #ddd;
+}
+
+.card h3 {
+  color: #666;
+}
+
+.card h2 {
+  color: #2563eb;
+  font-size: 30px;
+}
+
+.facility-section,
+.details {
+  background: white;
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #ddd;
+}
+
+.filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+input,
+select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 12px;
+}
+
+input {
+  width: 250px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 450px;
+}
+
+form input,
+form select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+form label {
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+th {
+  background: #2563eb;
+  color: white;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.details p {
+  padding: 5px;
+}
+
+.history-item {
+  padding: 10px;
+  background: #f9fafb;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+@media (max-width: 700px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  input {
+    width: auto;
+  }
+}

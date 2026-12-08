@@ -1,0 +1,228 @@
+<div class="dashboard">
+
+  <header>
+    <h1>Facility Inspection Dashboard</h1>
+    <p>Monitor facilities and inspection activities</p>
+  </header>
+
+  <section class="cards">
+
+    <div class="card">
+      <h3>Total Facilities</h3>
+      <h2>{{ facilities.length }}</h2>
+    </div>
+
+    <div class="card">
+      <h3>Total Inspections</h3>
+      <h2>{{ 42 + inspections.length }}</h2>
+    </div>
+
+    <div class="card">
+      <h3>Pending Inspections</h3>
+      <h2>8</h2>
+    </div>
+
+    <div class="card">
+      <h3>Total Complaints</h3>
+      <h2>12</h2>
+    </div>
+
+  </section>
+
+  <section class="facility-section">
+
+    <h2>Facility List</h2>
+
+    <div class="filters">
+
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="Search location..."
+      >
+
+      <select [(ngModel)]="selectedStatus">
+        <option value="All">All Status</option>
+        <option value="Good">Good</option>
+        <option value="Pending">Pending</option>
+      </select>
+
+      <select [(ngModel)]="sortOrder">
+        <option value="asc">Location A-Z</option>
+        <option value="desc">Location Z-A</option>
+      </select>
+
+    </div>
+
+    <table>
+      <tr>
+        <th>Facility ID</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+
+      @for (facility of filteredFacilities; track facility.id) {
+        <tr>
+          <td>{{ facility.id }}</td>
+          <td>{{ facility.location }}</td>
+          <td>{{ facility.status }}</td>
+          <td>
+            <button (click)="viewDetails(facility)">
+              View Details
+            </button>
+          </td>
+        </tr>
+      }
+    </table>
+
+    @if (filteredFacilities.length === 0) {
+      <p>No facilities found.</p>
+    }
+
+  </section>
+
+  @if (selectedFacility) {
+    <section class="details">
+
+      <h2>Facility Details</h2>
+
+      <p><strong>Facility ID:</strong> {{ selectedFacility.id }}</p>
+      <p><strong>Location:</strong> {{ selectedFacility.location }}</p>
+      <p><strong>Status:</strong> {{ selectedFacility.status }}</p>
+      <p><strong>Cleanliness:</strong> {{ selectedFacility.cleanliness }}</p>
+      <p><strong>Odor:</strong> {{ selectedFacility.odor }}</p>
+      <p><strong>Waste:</strong> {{ selectedFacility.waste }}</p>
+      <p><strong>Water:</strong> {{ selectedFacility.water }}</p>
+
+      <button (click)="closeDetails()">Close</button>
+
+    </section>
+  }
+
+  <section class="details">
+
+    <h2>Add New Inspection</h2>
+
+    <form (ngSubmit)="addInspection()">
+
+      <label>Inspector Name</label>
+      <input
+        type="text"
+        name="inspectorName"
+        [(ngModel)]="inspectorName"
+        required
+      >
+
+      <label>Inspection Date</label>
+      <input
+        type="date"
+        name="inspectionDate"
+        [(ngModel)]="inspectionDate"
+        required
+      >
+
+      <label>Facility Location</label>
+      <select
+        name="selectedLocation"
+        [(ngModel)]="selectedLocation"
+        required
+      >
+        <option value="">Select Location</option>
+
+        @for (facility of facilities; track facility.id) {
+          <option [value]="facility.location">
+            {{ facility.location }}
+          </option>
+        }
+      </select>
+
+      <label>Cleanliness Score (0-100)</label>
+      <input
+        type="number"
+        name="cleanliness"
+        [(ngModel)]="cleanliness"
+        min="0"
+        max="100"
+        required
+      >
+
+      <label>Odor Score (0-100)</label>
+      <input
+        type="number"
+        name="odor"
+        [(ngModel)]="odor"
+        min="0"
+        max="100"
+        required
+      >
+
+      <label>Waste Level</label>
+      <select name="waste" [(ngModel)]="waste">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+
+      <label>Water Availability</label>
+      <select name="water" [(ngModel)]="water">
+        <option value="Available">Available</option>
+        <option value="Unavailable">Unavailable</option>
+      </select>
+
+      <button type="submit">Submit Inspection</button>
+
+    </form>
+
+    @if (message) {
+      <p>{{ message }}</p>
+    }
+
+  </section>
+
+  <section class="details">
+
+    <h2>Inspection History</h2>
+
+    @if (inspections.length === 0) {
+      <p>No new inspections added yet.</p>
+    }
+
+    @for (item of inspections; track $index) {
+      <div class="history-item">
+        <p><strong>Inspector:</strong> {{ item.inspector }}</p>
+        <p><strong>Date:</strong> {{ item.date }}</p>
+        <p><strong>Location:</strong> {{ item.location }}</p>
+        <p><strong>Cleanliness:</strong> {{ item.cleanliness }}</p>
+        <p><strong>Odor:</strong> {{ item.odor }}</p>
+        <p><strong>Waste:</strong> {{ item.waste }}</p>
+        <p><strong>Water:</strong> {{ item.water }}</p>
+        <hr>
+      </div>
+    }
+
+  </section>
+
+  <section class="details">
+
+    <h2>API Data (External Server)</h2>
+
+    @if (apiLoading) {
+      <p>Loading API data...</p>
+    }
+
+    @if (apiError) {
+      <p>{{ apiError }}</p>
+      <button (click)="loadApiData()">Try Again</button>
+    }
+
+    @for (item of apiData; track item.id) {
+      <div class="history-item">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.body }}</p>
+      </div>
+    }
+
+  </section>
+
+</div>
