@@ -7,20 +7,79 @@ const db = require("./db");
 
 const app = express();
 
-app.use(cors());
+const normalizeOrigin = (value) => value.trim().replace(/\/+$/, "");
+
+const configuredOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map(normalizeOrigin)
+  .filter(Boolean);
+
+const allowedOrigins = new Set([
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  ...configuredOrigins
+]);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin) {
+        return callback(null, true);
+      }
+
+      const normalized = normalizeOrigin(origin);
+      if (allowedOrigins.has(normalized)) {
+        return callback(null, true);
+      }
+
+      return callback(null, false);
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type"]
+  })
+);
+
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.json({ message: "FacilityFlow MySQL API is running" });
+const DB_UNAVAILABLE_CODES = new Set([
+  "ECONNREFUSED",
+  "ENOTFOUND",
+  "ETIMEDOUT",
+  "ECONNRESET",
+  "PROTOCOL_CONNECTION_LOST"
+]);
+
+function handleDbError(res, error) {
+  if (DB_UNAVAILABLE_CODES.has(error.code)) {
+    return res.status(503).json({
+      message: "Database is not connected yet. Please configure cloud MySQL."
+    });
+  }
+  return res.status(500).json({ message: error.message });
+}
+
+app.get("/", async (req, res) => {
+  try {
+    await db.query("SELECT 1");
+    res.json({
+      message: "FacilityFlow MySQL API is running",
+      database: "connected"
+    });
+  } catch (error) {
+    res.json({
+      message: "FacilityFlow MySQL API is running",
+      database: "disconnected"
+    });
+  }
 });
 
-function createCrudRoutes(path, table, fields, getQuery) {
+function createCrudRoutes(path, table, fields, baseSelect) {
   app.get(`/api/${path}`, async (req, res) => {
     try {
-      const [rows] = await db.query(getQuery);
+      const [rows] = await db.query(`${baseSelect} ORDER BY id`);
       res.json(rows);
     } catch (error) {
-      res.status(500).json({ message: error.message });
+      handleDbError(res, error);
     }
   });
 
@@ -36,12 +95,13 @@ function createCrudRoutes(path, table, fields, getQuery) {
         values
       );
 
-      res.status(201).json({
-        id: result.insertId,
-        message: "Record created successfully"
-      });
+      const [rows] = await db.query(`${baseSelect} WHERE id = ?`, [
+        result.insertId
+      ]);
+
+      res.status(201).json(rows[0] || { id: result.insertId });
     } catch (error) {
-      res.status(500).json({ message: error.message });
+      handleDbError(res, error);
     }
   });
 
@@ -59,9 +119,13 @@ function createCrudRoutes(path, table, fields, getQuery) {
         return res.status(404).json({ message: "Record not found" });
       }
 
-      res.json({ message: "Record updated successfully" });
+      const [rows] = await db.query(`${baseSelect} WHERE id = ?`, [
+        req.params.id
+      ]);
+
+      res.json(rows[0] || { message: "Record updated successfully" });
     } catch (error) {
-      res.status(500).json({ message: error.message });
+      handleDbError(res, error);
     }
   });
 
@@ -78,7 +142,7 @@ function createCrudRoutes(path, table, fields, getQuery) {
 
       res.json({ message: "Record deleted successfully" });
     } catch (error) {
-      res.status(500).json({ message: error.message });
+      handleDbError(res, error);
     }
   });
 }
@@ -92,7 +156,7 @@ createCrudRoutes(
     { column: "score", key: "score" },
     { column: "status", key: "status" }
   ],
-  "SELECT * FROM facilities ORDER BY id"
+  "SELECT * FROM facilities"
 );
 
 createCrudRoutes(
@@ -106,7 +170,7 @@ createCrudRoutes(
     { column: "role", key: "role" },
     { column: "status", key: "status" }
   ],
-  "SELECT * FROM staff ORDER BY id"
+  "SELECT * FROM staff"
 );
 
 createCrudRoutes(
@@ -122,7 +186,7 @@ createCrudRoutes(
   ],
   `SELECT id, facility_id AS facilityId, title, inspector,
    DATE_FORMAT(inspection_date, '%Y-%m-%d') AS date,
-   status, remarks FROM inspections ORDER BY id`
+   status, remarks FROM inspections`
 );
 
 createCrudRoutes(
@@ -140,22 +204,24 @@ createCrudRoutes(
   `SELECT id, facility_id AS facilityId, title, description,
    reported_by AS reportedBy,
    DATE_FORMAT(complaint_date, '%Y-%m-%d') AS date,
-   priority, status FROM complaints ORDER BY id`
+   priority, status FROM complaints`
 );
 
 const PORT = process.env.PORT || 5000;
 
 async function startServer() {
+  app.listen(PORT, () => {
+    console.log(`FacilityFlow API running at http://localhost:${PORT}`);
+  });
+
   try {
     await db.query("SELECT 1");
     console.log("MySQL connected successfully");
-
-    app.listen(PORT, () => {
-      console.log(`FacilityFlow API running at http://localhost:${PORT}`);
-    });
   } catch (error) {
-    console.error("MySQL connection failed:", error.message);
-    process.exit(1);
+    console.warn(
+      "MySQL not connected yet (server started in DB-pending mode):",
+      error.message
+    );
   }
 }
 
