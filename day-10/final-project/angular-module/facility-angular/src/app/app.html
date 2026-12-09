@@ -1,0 +1,92 @@
+<div class="layout">
+  <aside class="sidebar">
+    <h2>FacilityFlow</h2>
+    <p>MANAGEMENT PORTAL</p>
+
+    <nav>
+      <a>Overview</a>
+      <a>Facilities</a>
+      <a>Inspections</a>
+      <a>Complaints</a>
+      <a class="active">Staff</a>
+      <a>Analytics</a>
+    </nav>
+
+    <div class="settings">⚙ Settings</div>
+  </aside>
+
+  <main class="content">
+    <header>
+      <span>FACILITY MANAGEMENT SYSTEM</span>
+      <div class="admin">A &nbsp; Admin User</div>
+    </header>
+
+    <section class="heading">
+      <div>
+        <h1>Staff Management</h1>
+        <p>Manage staff members, departments and roles.</p>
+      </div>
+      <button>Add Staff</button>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <h3>Total Staff</h3>
+        <h1>{{ totalStaff }}</h1>
+        <p>Registered members</p>
+      </div>
+
+      <div class="card">
+        <h3>Active Staff</h3>
+        <h1>{{ activeStaff }}</h1>
+        <p>Currently working</p>
+      </div>
+
+      <div class="card">
+        <h3>Inactive Staff</h3>
+        <h1>{{ inactiveStaff }}</h1>
+        <p>Not active</p>
+      </div>
+    </section>
+
+    <section class="table-box">
+      <h2>Staff Directory</h2>
+      <p>Staff members and department information</p>
+
+      @if (loading) {
+        <p>Loading staff records...</p>
+      } @else if (error) {
+        <p>{{ error }}</p>
+      } @else {
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Role</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (member of staff; track member.id) {
+              <tr>
+                <td>{{ member.name }}</td>
+                <td>{{ member.email }}</td>
+                <td>{{ member.department }}</td>
+                <td>{{ member.role }}</td>
+                <td
+                  [class.active-status]="member.status === 'Active'"
+                  [class.inactive-status]="member.status === 'Inactive'"
+                >
+                  {{ member.status }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </section>
+  </main>
+</div>

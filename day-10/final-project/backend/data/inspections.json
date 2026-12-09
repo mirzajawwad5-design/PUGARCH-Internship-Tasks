@@ -1,0 +1,39 @@
+
+[
+  {
+    "id": 1,
+    "facilityId": 1,
+    "title": "Monthly Safety Inspection",
+    "inspector": "Rahul Sharma",
+    "date": "2026-12-05",
+    "status": "Completed",
+    "remarks": "Safety inspection completed."
+  },
+  {
+    "id": 2,
+    "facilityId": 2,
+    "title": "Electrical Inspection",
+    "inspector": "Priya Sharma",
+    "date": "2026-12-07",
+    "status": "Pending",
+    "remarks": "Waiting for inspection."
+  },
+  {
+    "id": 3,
+    "facilityId": 3,
+    "title": "Cleanliness Inspection",
+    "inspector": "Amit Verma",
+    "date": "2026-12-08",
+    "status": "In Progress",
+    "remarks": "Inspection is in progress."
+  },
+  {
+    "id": 4,
+    "facilityId": 4,
+    "title": "Building Maintenance Inspection",
+    "inspector": "Neha Sharma",
+    "date": "2026-12-09",
+    "status": "Pending",
+    "remarks": "Maintenance inspection pending."
+  }
+]

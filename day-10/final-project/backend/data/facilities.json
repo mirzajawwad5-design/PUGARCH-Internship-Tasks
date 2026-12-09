@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Central Office Akola",
+    "location": "Akola",
+    "score": 65,
+    "status": "Issue"
+  },
+  {
+    "id": 2,
+    "name": "City Hospital",
+    "location": "Amravati",
+    "score": 68,
+    "status": "Pending"
+  },
+  {
+    "id": 3,
+    "name": "Public Library",
+    "location": "Washim",
+    "score": 88,
+    "status": "Good"
+  },
+  {
+    "id": 4,
+    "name": "Community Hall",
+    "location": "Buldhana",
+    "score": 45,
+    "status": "Issue"
+  }
+]

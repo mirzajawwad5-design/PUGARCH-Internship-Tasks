@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "Rahul Sharma",
+    "email": "rahul@example.com",
+    "phone": "9876543210",
+    "department": "Maintenance",
+    "role": "Technician",
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "name": "Priya Sharma",
+    "email": "priya@example.com",
+    "phone": "9876543211",
+    "department": "Administration",
+    "role": "Manager",
+    "status": "Active"
+  },
+  {
+    "id": 3,
+    "name": "Amit Verma",
+    "email": "amit@example.com",
+    "phone": "9876543212",
+    "department": "Inspection",
+    "role": "Inspector",
+    "status": "Inactive"
+  }
+]

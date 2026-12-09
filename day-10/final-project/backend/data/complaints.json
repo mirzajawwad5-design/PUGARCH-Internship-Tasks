@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "facilityId": 1,
+    "title": "Water Leakage",
+    "description": "Water leakage reported in the main office.",
+    "reportedBy": "Rahul Sharma",
+    "date": "2026-12-05",
+    "priority": "High",
+    "status": "Open"
+  },
+  {
+    "id": 2,
+    "facilityId": 2,
+    "title": "Electrical Issue",
+    "description": "Lights are not working properly.",
+    "reportedBy": "Priya Sharma",
+    "date": "2026-12-06",
+    "priority": "Medium",
+    "status": "Open"
+  },
+  {
+    "id": 3,
+    "facilityId": 3,
+    "title": "Cleaning Required",
+    "description": "Cleaning required near the entrance.",
+    "reportedBy": "Amit Verma",
+    "date": "2026-12-07",
+    "priority": "Low",
+    "status": "Resolved"
+  },
+  {
+    "id": 1796832027030,
+    "facilityId": 2,
+    "title": "Demo",
+    "description": "It is demo complaint",
+    "reportedBy": "Mj",
+    "date": "2026-12-01",
+    "priority": "High",
+    "status": "Resolved"
+  }
+]
